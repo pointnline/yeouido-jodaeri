@@ -1,35 +1,36 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #f2f4f6;
+  /* Remember design tokens */
+  --bg: #ffffff;
   --card: #ffffff;
-  --ink: #333d4b;
-  --heading: #191f28;
-  --sub: #6b7684;
-  --caption: #8b95a1;
-  --line: #e5e8eb;
-  --grey50: #f9fafb;
-  --accent: #3182f6;
-  --accent-hover: #2272eb;
-  --blue50: #e8f3ff;
-  --navy: #1b64da;
-  --lunch: #e8590c;
-  --lunch-bg: #fff4e6;
-  --dinner: #6366f1;
-  --dinner-bg: #eef0fe;
-  --red: #f04452;
-  --red-bg: #fdecee;
+  --ink: #222222;
+  --heading: #222222;
+  --sub: #808080;
+  --caption: #808080;
+  --line: #d4d4d4;
+  --grey50: #f2f2f2;
+  --accent: #fc5d11;
+  --accent-hover: #e04e08;
+  --blue50: #fff0eb;
+  --navy: #222222;
+  --lunch: #fc5d11;
+  --lunch-bg: #fff0eb;
+  --dinner: #222222;
+  --dinner-bg: #f2f2f2;
+  --red: #e03333;
+  --red-bg: #fdecea;
   --amber: #b8860b;
-  --amber-bg: #fff8ec;
-  --green: #12b886;
+  --amber-bg: #fdf8ec;
+  --green: #16a34a;
   --green-bg: #f0faf4;
-  --gray-bg: #f2f4f6;
-  --golf-bg: #dcfce7;
-  --golf: #16a34a;
+  --gray-bg: #f2f2f2;
+  --golf-bg: #f2f2f2;
+  --golf: #808080;
 }
 
 body {
-  font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", -apple-system, sans-serif;
+  font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
   background: var(--bg);
   color: var(--ink);
   font-size: 14px;
@@ -39,17 +40,17 @@ body {
 
 .modal-input {
   width: 100%;
-  border: none;
-  background: var(--gray-bg);
-  border-radius: 12px;
+  border: 1px solid transparent;
+  background: #f2f2f2;
+  border-radius: 4px;
   padding: 10px 13px;
-  font-size: 13.5px;
+  font-size: 16px;
   font-family: inherit;
-  color: var(--ink);
-  transition: 0.16s;
+  color: #222222;
+  transition: border-color 0.16s;
 }
 .modal-input:focus {
   outline: none;
-  background: #fff;
-  box-shadow: 0 0 0 2px var(--accent);
+  background: #f2f2f2;
+  border-color: #222222;
 }

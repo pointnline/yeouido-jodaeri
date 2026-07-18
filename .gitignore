@@ -47,3 +47,4 @@ next-env.d.ts
 # 로컬 세션 상태·로그
 .omc/
 server.log
+.vercel

@@ -50,19 +50,19 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#f2f4f6] flex items-center justify-center p-4">
-      <div className="bg-white rounded-[20px] shadow-lg p-8 w-full max-w-[400px]">
+    <div className="min-h-screen bg-white flex items-center justify-center p-4">
+      <div className="bg-white rounded-lg border border-[#d4d4d4] p-8 w-full max-w-[400px]">
         <div className="text-center mb-8">
-          <h1 className="text-2xl font-extrabold text-[#191f28] tracking-tight">
+          <h1 className="text-2xl font-extrabold text-[#222] tracking-tight">
             🍚 여의도 조대리
           </h1>
-          <p className="text-sm text-[#6b7684] mt-2">
-            여의도는 밥약으로 돌아간다
+          <p className="text-sm text-[#808080] mt-2">
+            비즈니스는 결국, 밥상에서 이뤄진다
           </p>
         </div>
 
         {error && (
-          <div className="bg-[#fdecee] text-[#f04452] text-sm rounded-xl p-3 mb-4">
+          <div className="bg-[#fdecea] text-[#e03333] text-sm rounded p-3 mb-4">
             {error}
           </div>
         )}
@@ -70,7 +70,7 @@ export default function LoginPage() {
         <button
           onClick={handleGoogle}
           disabled={loading}
-          className="w-full flex items-center justify-center gap-3 bg-white border border-[#e5e8eb] rounded-xl px-4 py-3 text-sm font-bold text-[#333d4b] hover:bg-[#f9fafb] transition disabled:opacity-50 mb-4"
+          className="w-full flex items-center justify-center gap-3 bg-white border border-[#d4d4d4] rounded px-4 py-3 text-sm font-bold text-[#222] hover:bg-[#f2f2f2] transition disabled:opacity-50 mb-4 min-h-[48px]"
         >
           <svg width="18" height="18" viewBox="0 0 18 18" xmlns="http://www.w3.org/2000/svg">
             <path d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844a4.14 4.14 0 0 1-1.796 2.716v2.259h2.908c1.702-1.567 2.684-3.875 2.684-6.615Z" fill="#4285F4"/>
@@ -82,13 +82,13 @@ export default function LoginPage() {
         </button>
 
         <div className="flex items-center gap-3 my-5">
-          <div className="flex-1 h-px bg-[#e5e8eb]" />
-          <span className="text-xs text-[#8b95a1] font-medium">또는</span>
-          <div className="flex-1 h-px bg-[#e5e8eb]" />
+          <div className="flex-1 h-px bg-[#d4d4d4]" />
+          <span className="text-xs text-[#808080] font-medium">또는</span>
+          <div className="flex-1 h-px bg-[#d4d4d4]" />
         </div>
 
         {sent ? (
-          <div className="bg-[#e8f3ff] text-[#1b64da] text-sm rounded-xl p-4 text-center">
+          <div className="bg-[#fff0eb] text-[#fc5d11] text-sm rounded p-4 text-center">
             <p className="font-bold mb-1">✉️ 메일을 보냈습니다</p>
             <p>{email}로 전송된 링크를 클릭하면 로그인됩니다.</p>
           </div>
@@ -99,20 +99,20 @@ export default function LoginPage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="이메일 주소"
-              className="w-full bg-[#f2f4f6] border-none rounded-xl px-4 py-3 text-sm text-[#333d4b] placeholder:text-[#b0b8c1] focus:outline-none focus:ring-2 focus:ring-[#3182f6] mb-3"
+              className="w-full bg-[#f2f2f2] border-none rounded px-4 py-3 text-base text-[#222] placeholder:text-[#808080] focus:outline-none focus:ring-1 focus:ring-[#222] mb-3"
               required
             />
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-[#3182f6] text-white rounded-xl px-4 py-3 text-sm font-bold hover:bg-[#2272eb] transition disabled:opacity-50"
+              className="w-full bg-black text-white rounded px-4 py-3 text-sm font-bold hover:bg-[#222] transition disabled:opacity-50 min-h-[48px]"
             >
               {loading ? '처리 중...' : '매직 링크로 로그인'}
             </button>
           </form>
         )}
 
-        <p className="text-xs text-[#8b95a1] text-center mt-6">
+        <p className="text-xs text-[#808080] text-center mt-6">
           로그인하면 나만의 고객·약속 데이터를 관리할 수 있습니다.
           <br />데이터는 안전하게 암호화되어 저장됩니다.
         </p>

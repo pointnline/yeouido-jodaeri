@@ -10,6 +10,7 @@ import {
 } from '@/lib/utils';
 import { toMin } from '@/lib/ics';
 import AdSlot from './AdSlot';
+import MonthlyReport from './MonthlyReport';
 
 interface Props {
   clients: Client[];
@@ -466,24 +467,24 @@ export default function Dashboard({ clients, setClients, meals, setMeals, settin
   return (
     <div className="min-h-screen bg-[var(--bg)]">
       <div className="max-w-[1180px] mx-auto px-5 py-5 pb-16">
-        {/* 히어로 헤더 */}
+        {/* 히어로 헤더 — 검정 그라디언트 */}
         <header className="mb-5">
-          <div className="relative overflow-hidden rounded-[22px] px-7 py-6 flex items-end justify-between flex-wrap gap-4"
-               style={{ background: 'linear-gradient(135deg,#3182f6 0%,#1b64da 60%,#0048d6 100%)', boxShadow: '0 12px 34px rgba(33,114,235,.30)' }}>
+          <div className="relative overflow-hidden rounded-lg px-7 py-6 flex items-end justify-between flex-wrap gap-4"
+               style={{ background: 'linear-gradient(135deg,#111 0%,#222222 100%)' }}>
             <div>
-              <div className="text-[26px] font-extrabold text-white tracking-tight" style={{ textShadow: '0 2px 10px rgba(0,40,120,.26)' }}>
-                🍽️ 점심·저녁 <span className="text-[#cfe4ff]">고객관리</span>
+              <div className="text-[26px] font-extrabold text-white tracking-tight">
+                🍚 여의도 <span className="text-[#fc5d11]">조대리</span>
               </div>
-              <div className="text-white/90 text-[13.5px] mt-1 font-medium">
+              <div className="text-white/70 text-[13.5px] mt-1 font-medium">
                 {new Date().toLocaleDateString('ko-KR', { year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' })}
               </div>
             </div>
             <div className="flex gap-2 flex-wrap">
-              <button onClick={() => openMealModal()} className="bg-white text-[#1b64da] rounded-full px-4 py-2 text-[13px] font-bold hover:bg-[#e8f3ff] transition">+ 밥 약속 잡기</button>
-              <button onClick={() => openClientModal()} className="border border-white/30 bg-white/15 text-white rounded-full px-4 py-2 text-[13px] font-bold hover:bg-white/25 transition">+ 고객 추가</button>
-              <button onClick={() => setImportModal(true)} className="border border-white/30 bg-white/15 text-white rounded-full px-4 py-2 text-[13px] font-bold hover:bg-white/25 transition">📥 명함 가져오기</button>
-              <button onClick={openSettings} className="border border-white/30 bg-white/15 text-white rounded-full px-4 py-2 text-[13px] font-bold hover:bg-white/25 transition">설정</button>
-              <button onClick={handleLogout} className="border border-white/30 bg-white/15 text-white rounded-full px-4 py-2 text-[13px] font-bold hover:bg-white/25 transition">로그아웃</button>
+              <button onClick={() => openMealModal()} className="bg-white text-black rounded px-4 py-2 text-[13px] font-bold hover:bg-[#f2f2f2] transition">+ 밥 약속 잡기</button>
+              <button onClick={() => openClientModal()} className="border border-white/30 bg-white/15 text-white rounded px-4 py-2 text-[13px] font-bold hover:bg-white/25 transition">+ 고객 추가</button>
+              <button onClick={() => setImportModal(true)} className="border border-white/30 bg-white/15 text-white rounded px-4 py-2 text-[13px] font-bold hover:bg-white/25 transition">📥 명함 가져오기</button>
+              <button onClick={openSettings} className="border border-white/30 bg-white/15 text-white rounded px-4 py-2 text-[13px] font-bold hover:bg-white/25 transition">설정</button>
+              <button onClick={handleLogout} className="border border-white/30 bg-white/15 text-white rounded px-4 py-2 text-[13px] font-bold hover:bg-white/25 transition">로그아웃</button>
             </div>
           </div>
         </header>
@@ -499,74 +500,79 @@ export default function Dashboard({ clients, setClients, meals, setMeals, settin
         <AdSlot className="mb-4" />
 
         {/* 주간 보드 */}
-        <div className="bg-white rounded-2xl p-5 mb-4 shadow-[0_2px_8px_rgba(0,0,0,0.08)]">
+        <div className="bg-white rounded-lg p-5 mb-4 border border-[#d4d4d4]">
           <div className="flex items-center gap-2 mb-4 flex-wrap">
             <h2 className="text-base font-extrabold text-[var(--heading)]">📅 주간 보드</h2>
             <span className="text-xs text-[var(--sub)] ml-auto mr-2 font-medium">{calStatus}</span>
-            <button onClick={() => setWeekOffset((w) => w - 1)} className="bg-[var(--gray-bg)] rounded-[10px] px-3 py-1 text-xs font-bold text-[#4e5968] hover:bg-[var(--blue50)] hover:text-[var(--accent)] transition">&lsaquo;</button>
-            <button onClick={() => setWeekOffset(0)} className="bg-[var(--gray-bg)] rounded-[10px] px-3 py-1 text-xs font-bold text-[#4e5968] hover:bg-[var(--blue50)] hover:text-[var(--accent)] transition">이번 주</button>
-            <button onClick={() => setWeekOffset((w) => w + 1)} className="bg-[var(--gray-bg)] rounded-[10px] px-3 py-1 text-xs font-bold text-[#4e5968] hover:bg-[var(--blue50)] hover:text-[var(--accent)] transition">&rsaquo;</button>
+            <button onClick={() => setWeekOffset((w) => w - 1)} className="bg-[var(--gray-bg)] rounded px-3 py-1 text-xs font-bold text-[#4e5968] hover:bg-[var(--blue50)] hover:text-[var(--accent)] transition">&lsaquo;</button>
+            <button onClick={() => setWeekOffset(0)} className="bg-[var(--gray-bg)] rounded px-3 py-1 text-xs font-bold text-[#4e5968] hover:bg-[var(--blue50)] hover:text-[var(--accent)] transition">이번 주</button>
+            <button onClick={() => setWeekOffset((w) => w + 1)} className="bg-[var(--gray-bg)] rounded px-3 py-1 text-xs font-bold text-[#4e5968] hover:bg-[var(--blue50)] hover:text-[var(--accent)] transition">&rsaquo;</button>
           </div>
-          <div className="grid overflow-x-auto" style={{ gridTemplateColumns: '52px repeat(7, 1fr)', gap: '6px' }}>
-            {/* 헤더 행 */}
-            <div />
-            {dates.map((d, i) => {
-              const dt = new Date(d + 'T00:00:00');
-              const isToday = d === today();
-              const dayNames = ['월', '화', '수', '목', '금', '토', '일'];
-              return (
-                <div key={d} className={`text-center text-xs font-bold ${isToday ? 'text-[var(--accent)]' : 'text-[var(--caption)]'}`}>
-                  <span className={`text-[15px] block font-extrabold ${isToday ? 'text-[var(--accent)]' : 'text-[var(--heading)]'}`}>{dt.getDate()}</span>
-                  {dayNames[i]}
-                </div>
-              );
-            })}
-            {/* 행: 점심/저녁/골프 */}
-            {(['lunch', 'dinner', 'golf'] as MealSlot[]).map((slot) => (
-              <>
-                <div key={`label-${slot}`} className={`flex items-center justify-center text-xs font-extrabold rounded-[10px] ${
-                  slot === 'lunch' ? 'bg-[var(--lunch-bg)] text-[var(--lunch)]' :
-                  slot === 'dinner' ? 'bg-[var(--dinner-bg)] text-[var(--dinner)]' :
-                  'bg-[var(--golf-bg)] text-[var(--golf)]'
-                }`}>
-                  {slotLabel(slot)}
-                </div>
-                {dates.map((d, i) => {
-                  const ms = valid.filter((m) => m.date === d && m.slot === slot);
-                  return (
-                    <div key={`${d}-${slot}`} className={`min-h-[64px] rounded-xl p-1 flex flex-col gap-1 ${i >= 5 ? 'bg-[#f4f6f8]' : 'bg-[var(--grey50)]'}`}>
-                      {ms.map((m) => (
-                        <button key={m.id} onClick={() => openMealModal(m)}
-                          className={`rounded-[9px] px-2 py-1 text-left text-[11.5px] font-bold leading-snug cursor-pointer hover:-translate-y-px hover:shadow-md transition ${
-                            slot === 'lunch' ? 'bg-[var(--lunch-bg)] text-[#c2410c]' :
-                            slot === 'dinner' ? 'bg-[var(--dinner-bg)] text-[#4f46e5]' :
-                            'bg-[var(--golf-bg)] text-[var(--golf)]'
-                          } ${m.status === 'done' ? 'opacity-50 line-through' : ''}`}>
-                          {m.gcal_uid && <span className="text-[10px] font-extrabold text-[var(--accent)] mr-0.5">G</span>}
-                          {mealLabel(m, clients)}
-                          {m.place && <span className="block font-medium opacity-70 text-[10.5px]">{m.place}</span>}
-                        </button>
-                      ))}
-                      {ms.length === 0 && (
-                        <button onClick={() => openMealModal(undefined, d, slot)}
-                          className="m-auto text-[#c6cdd6] text-lg w-full h-full rounded-[10px] hover:bg-[var(--blue50)] hover:text-[var(--accent)] transition">+</button>
-                      )}
-                    </div>
-                  );
-                })}
-              </>
-            ))}
+          {/* overflow-x-auto 래퍼 — 모바일 375px 대응 */}
+          <div className="overflow-x-auto -mx-5 px-5">
+            <div className="grid" style={{ gridTemplateColumns: '52px repeat(7, 1fr)', gap: '6px', minWidth: '480px' }}>
+              {/* 헤더 행 */}
+              <div />
+              {dates.map((d, i) => {
+                const dt = new Date(d + 'T00:00:00');
+                const isToday = d === today();
+                const dayNames = ['월', '화', '수', '목', '금', '토', '일'];
+                return (
+                  <div key={d} className={`text-center text-xs font-bold ${isToday ? 'text-[var(--accent)]' : 'text-[var(--caption)]'}`}>
+                    <span className={`text-[15px] block font-extrabold ${isToday ? 'text-[var(--accent)]' : 'text-[var(--heading)]'}`}>{dt.getDate()}</span>
+                    {dayNames[i]}
+                  </div>
+                );
+              })}
+              {/* 행: 점심/저녁/골프 */}
+              {(['lunch', 'dinner', 'golf'] as MealSlot[]).map((slot) => (
+                <>
+                  <div key={`label-${slot}`} className={`flex items-center justify-center text-xs font-extrabold rounded ${
+                    slot === 'lunch' ? 'bg-[var(--lunch-bg)] text-[var(--lunch)]' :
+                    slot === 'dinner' ? 'bg-[var(--dinner-bg)] text-[var(--dinner)]' :
+                    'bg-[var(--golf-bg)] text-[var(--golf)]'
+                  }`}>
+                    {slotLabel(slot)}
+                  </div>
+                  {dates.map((d, i) => {
+                    const ms = valid.filter((m) => m.date === d && m.slot === slot);
+                    return (
+                      <div key={`${d}-${slot}`} className={`min-h-[64px] rounded-lg p-1 flex flex-col gap-1 ${i >= 5 ? 'bg-[#f4f6f8]' : 'bg-[var(--grey50)]'}`}>
+                        {ms.map((m) => (
+                          <button key={m.id} onClick={() => openMealModal(m)}
+                            className={`rounded px-2 py-1 text-left text-[11.5px] font-bold leading-snug cursor-pointer hover:-translate-y-px transition ${
+                              slot === 'lunch' ? 'bg-[var(--lunch-bg)] text-[#c2410c]' :
+                              slot === 'dinner' ? 'bg-[var(--dinner-bg)] text-[var(--dinner)]' :
+                              'bg-[var(--golf-bg)] text-[var(--golf)]'
+                            } ${m.status === 'done' ? 'opacity-50 line-through' : ''}`}>
+                            {m.gcal_uid && <span className="text-[10px] font-extrabold text-[var(--accent)] mr-0.5">G</span>}
+                            {mealLabel(m, clients)}
+                            {m.place && <span className="block font-medium opacity-70 text-[10.5px]">{m.place}</span>}
+                          </button>
+                        ))}
+                        {ms.length === 0 && (
+                          <button onClick={() => openMealModal(undefined, d, slot)}
+                            className="m-auto text-[#c6cdd6] text-lg w-full h-full rounded hover:bg-[var(--blue50)] hover:text-[var(--accent)] transition">+</button>
+                        )}
+                      </div>
+                    );
+                  })}
+                </>
+              ))}
+            </div>
           </div>
         </div>
 
+        <MonthlyReport meals={meals} clients={clients} />
+
         {/* 만남 대시보드 */}
-        <div className="bg-white rounded-2xl p-5 mb-4 shadow-[0_2px_8px_rgba(0,0,0,0.08)]">
+        <div className="bg-white rounded-lg p-5 mb-4 border border-[#d4d4d4]">
           <div className="flex items-center gap-2 mb-4 flex-wrap">
             <h2 className="text-base font-extrabold text-[var(--heading)]">📊 만남 대시보드</h2>
-            <div className="flex gap-1 ml-auto bg-[var(--gray-bg)] rounded-full p-0.5">
+            <div className="flex gap-1 ml-auto bg-[var(--gray-bg)] rounded p-0.5">
               {(['all', 'year', '90'] as const).map((p) => (
                 <button key={p} onClick={() => setDashPeriod(p)}
-                  className={`rounded-full px-3 py-1 text-xs font-semibold transition ${dashPeriod === p ? 'bg-white text-[var(--accent)] font-extrabold shadow-sm' : 'text-[var(--sub)]'}`}>
+                  className={`rounded px-3 py-1 text-xs font-semibold transition ${dashPeriod === p ? 'bg-white text-[var(--accent)] font-extrabold' : 'text-[var(--sub)]'}`}>
                   {p === 'all' ? '전체' : p === 'year' ? '올해' : '최근 90일'}
                 </button>
               ))}
@@ -630,7 +636,7 @@ export default function Dashboard({ clients, setClients, meals, setMeals, settin
         {/* 하단 2단 레이아웃 */}
         <div className="grid lg:grid-cols-[1.1fr_0.9fr] gap-4">
           {/* 고객 목록 */}
-          <div className="bg-white rounded-2xl p-5 shadow-[0_2px_8px_rgba(0,0,0,0.08)]">
+          <div className="bg-white rounded-lg p-5 border border-[#d4d4d4]">
             <h2 className="text-base font-extrabold text-[var(--heading)] mb-3">
               👥 고객 <span className="font-normal text-[var(--sub)] text-xs">{active.length}명</span>
             </h2>
@@ -639,64 +645,67 @@ export default function Dashboard({ clients, setClients, meals, setMeals, settin
               value={clientSearch}
               onChange={(e) => { setClientSearch(e.target.value); setClientPage(0); }}
               placeholder="이름·회사 검색"
-              className="w-full bg-[var(--gray-bg)] border-none rounded-xl px-3.5 py-2.5 text-[13.5px] mb-3 focus:outline-none focus:ring-2 focus:ring-[var(--accent)] focus:bg-white placeholder:text-[#b0b8c1] transition"
+              className="w-full bg-[var(--gray-bg)] border-none rounded px-3.5 py-2.5 text-[13.5px] mb-3 focus:outline-none focus:ring-1 focus:ring-[#222] placeholder:text-[#808080] transition"
             />
-            <table className="w-full">
-              <thead>
-                <tr className="border-b border-[var(--line)]">
-                  <th className="text-left text-[11.5px] text-[var(--caption)] font-bold px-2 py-1.5">고객</th>
-                  <th className="text-left text-[11.5px] text-[var(--caption)] font-bold px-2 py-1.5">만남</th>
-                  <th className="text-left text-[11.5px] text-[var(--caption)] font-bold px-2 py-1.5">마지막 식사</th>
-                  <th className="text-left text-[11.5px] text-[var(--caption)] font-bold px-2 py-1.5">선호</th>
-                  <th className="text-[11.5px] px-2 py-1.5" />
-                </tr>
-              </thead>
-              <tbody>
-                {pagedClients.map((c) => {
-                  const cycle = clientCycle(c, settings?.default_cycle_days || 30);
-                  const bs = badgeStatus(c.id, lmMap, cycle);
-                  const bt = badgeText(c.id, lmMap, cycle);
-                  const cnt = meetCountMap(meals)[c.id] || 0;
-                  return (
-                    <tr key={c.id} className="border-b border-[#f2f4f6] hover:bg-[var(--grey50)]">
-                      <td className="px-2 py-2">
-                        <button onClick={() => openClientModal(c)} className="text-left">
-                          <span className="font-bold text-[var(--heading)]">{c.name}</span>
-                          <small className="block text-[11.5px] text-[var(--caption)] font-medium">
-                            {[c.company, c.title].filter(Boolean).join(' · ') || '—'}
-                          </small>
-                        </button>
-                      </td>
-                      <td className="px-2 py-2 text-[13px]">{cnt}회</td>
-                      <td className="px-2 py-2">
-                        <span className={`inline-block rounded-full px-2.5 py-0.5 text-[11px] font-bold ${
-                          bs === 'red' ? 'bg-[var(--red-bg)] text-[var(--red)]' :
-                          bs === 'amber' ? 'bg-[var(--amber-bg)] text-[var(--amber)]' :
-                          bs === 'green' ? 'bg-[var(--green-bg)] text-[#0ca678]' :
-                          'bg-[var(--gray-bg)] text-[var(--caption)]'
-                        }`}>
-                          {bt}
-                        </span>
-                      </td>
-                      <td className="px-2 py-2 text-[13px] text-[var(--sub)]">{c.food || '—'}</td>
-                      <td className="px-2 py-2">
-                        <button onClick={() => openClientModal(c)} className="text-xs text-[var(--accent)] font-bold hover:underline">편집</button>
-                      </td>
-                    </tr>
-                  );
-                })}
-                {pagedClients.length === 0 && (
-                  <tr><td colSpan={5} className="text-center text-[var(--caption)] py-6 text-sm">
-                    {clientSearch ? '검색 결과가 없습니다' : '고객을 추가하세요'}
-                  </td></tr>
-                )}
-              </tbody>
-            </table>
+            {/* 고객 테이블 — 모바일 가로 스크롤 */}
+            <div className="overflow-x-auto -mx-5 px-5">
+              <table className="w-full" style={{ minWidth: '440px' }}>
+                <thead>
+                  <tr className="border-b border-[var(--line)]">
+                    <th className="text-left text-[11.5px] text-[var(--caption)] font-bold px-2 py-1.5">고객</th>
+                    <th className="text-left text-[11.5px] text-[var(--caption)] font-bold px-2 py-1.5">만남</th>
+                    <th className="text-left text-[11.5px] text-[var(--caption)] font-bold px-2 py-1.5">마지막 식사</th>
+                    <th className="text-left text-[11.5px] text-[var(--caption)] font-bold px-2 py-1.5">선호</th>
+                    <th className="text-[11.5px] px-2 py-1.5" />
+                  </tr>
+                </thead>
+                <tbody>
+                  {pagedClients.map((c) => {
+                    const cycle = clientCycle(c, settings?.default_cycle_days || 30);
+                    const bs = badgeStatus(c.id, lmMap, cycle);
+                    const bt = badgeText(c.id, lmMap, cycle);
+                    const cnt = meetCountMap(meals)[c.id] || 0;
+                    return (
+                      <tr key={c.id} className="border-b border-[#f2f4f6] hover:bg-[var(--grey50)]">
+                        <td className="px-2 py-2">
+                          <button onClick={() => openClientModal(c)} className="text-left">
+                            <span className="font-bold text-[var(--heading)]">{c.name}</span>
+                            <small className="block text-[11.5px] text-[var(--caption)] font-medium">
+                              {[c.company, c.title].filter(Boolean).join(' · ') || '—'}
+                            </small>
+                          </button>
+                        </td>
+                        <td className="px-2 py-2 text-[13px]">{cnt}회</td>
+                        <td className="px-2 py-2">
+                          <span className={`inline-block rounded px-2.5 py-0.5 text-[11px] font-bold ${
+                            bs === 'red' ? 'bg-[var(--red-bg)] text-[var(--red)]' :
+                            bs === 'amber' ? 'bg-[var(--amber-bg)] text-[var(--amber)]' :
+                            bs === 'green' ? 'bg-[var(--green-bg)] text-[#0ca678]' :
+                            'bg-[var(--gray-bg)] text-[var(--caption)]'
+                          }`}>
+                            {bt}
+                          </span>
+                        </td>
+                        <td className="px-2 py-2 text-[13px] text-[var(--sub)]">{c.food || '—'}</td>
+                        <td className="px-2 py-2">
+                          <button onClick={() => openClientModal(c)} className="text-xs text-[var(--accent)] font-bold hover:underline">편집</button>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                  {pagedClients.length === 0 && (
+                    <tr><td colSpan={5} className="text-center text-[var(--caption)] py-6 text-sm">
+                      {clientSearch ? '검색 결과가 없습니다' : '고객을 추가하세요'}
+                    </td></tr>
+                  )}
+                </tbody>
+              </table>
+            </div>
             {totalPages > 1 && (
               <div className="flex justify-center gap-1 mt-4 flex-wrap">
                 {Array.from({ length: totalPages }, (_, i) => (
                   <button key={i} onClick={() => setClientPage(i)}
-                    className={`min-w-[32px] h-8 rounded-lg text-xs font-bold transition ${clientPage === i ? 'bg-[var(--accent)] text-white' : 'bg-[var(--gray-bg)] text-[#4e5968] hover:bg-[var(--blue50)] hover:text-[var(--accent)]'}`}>
+                    className={`min-w-[32px] h-8 rounded text-xs font-bold transition ${clientPage === i ? 'bg-black text-white' : 'bg-[var(--gray-bg)] text-[#4e5968] hover:bg-[#e5e5e5]'}`}>
                     {i + 1}
                   </button>
                 ))}
@@ -707,14 +716,14 @@ export default function Dashboard({ clients, setClients, meals, setMeals, settin
           {/* 오른쪽 칼럼 */}
           <div className="space-y-4">
             {/* 다가오는 약속 */}
-            <div className="bg-white rounded-2xl p-5 shadow-[0_2px_8px_rgba(0,0,0,0.08)]">
+            <div className="bg-white rounded-lg p-5 border border-[#d4d4d4]">
               <h2 className="text-base font-extrabold text-[var(--heading)] mb-3">⏰ 다가오는 약속</h2>
               {upcoming.length === 0 ? (
                 <p className="text-[var(--caption)] text-sm text-center py-4">예정된 약속이 없습니다</p>
               ) : (
                 upcoming.map((m) => (
                   <div key={m.id} className="flex items-center gap-2.5 py-2.5 border-b border-[#f2f4f6] last:border-0">
-                    <span className={`w-2 h-2 rounded-full flex-shrink-0 ${m.slot === 'lunch' ? 'bg-[#f59e0b]' : m.slot === 'dinner' ? 'bg-[var(--dinner)]' : 'bg-[var(--golf)]'}`} />
+                    <span className={`w-2 h-2 rounded-full flex-shrink-0 ${m.slot === 'lunch' ? 'bg-[var(--lunch)]' : m.slot === 'dinner' ? 'bg-[var(--dinner)]' : 'bg-[var(--golf)]'}`} />
                     <div className="flex-1 min-w-0">
                       <b className="text-[13px] text-[var(--heading)]">{mealLabel(m, clients)}</b>
                       <small className="block text-[11.5px] text-[var(--caption)]">
@@ -728,7 +737,7 @@ export default function Dashboard({ clients, setClients, meals, setMeals, settin
             </div>
 
             {/* 지난 약속 정리 */}
-            <div className="bg-white rounded-2xl p-5 shadow-[0_2px_8px_rgba(0,0,0,0.08)]">
+            <div className="bg-white rounded-lg p-5 border border-[#d4d4d4]">
               <h2 className="text-base font-extrabold text-[var(--heading)] mb-1">📝 지난 약속 정리</h2>
               <p className="text-[var(--sub)] text-xs mb-3 font-normal">완료 처리하면 &lsquo;마지막 식사&rsquo;에 반영됩니다</p>
               {pending.length === 0 ? (
@@ -736,7 +745,7 @@ export default function Dashboard({ clients, setClients, meals, setMeals, settin
               ) : (
                 pending.map((m) => (
                   <div key={m.id} className="flex items-center gap-2.5 py-2.5 border-b border-[#f2f4f6] last:border-0">
-                    <span className={`w-2 h-2 rounded-full flex-shrink-0 ${m.slot === 'lunch' ? 'bg-[#f59e0b]' : m.slot === 'dinner' ? 'bg-[var(--dinner)]' : 'bg-[var(--golf)]'}`} />
+                    <span className={`w-2 h-2 rounded-full flex-shrink-0 ${m.slot === 'lunch' ? 'bg-[var(--lunch)]' : m.slot === 'dinner' ? 'bg-[var(--dinner)]' : 'bg-[var(--golf)]'}`} />
                     <div className="flex-1 min-w-0">
                       <b className="text-[13px] text-[var(--heading)]">{mealLabel(m, clients)}</b>
                       <small className="block text-[11.5px] text-[var(--caption)]">
@@ -744,7 +753,7 @@ export default function Dashboard({ clients, setClients, meals, setMeals, settin
                       </small>
                     </div>
                     <button onClick={() => markDone(m.id)}
-                      className="bg-[var(--green-bg)] text-[#0ca678] rounded-lg px-3 py-1.5 text-xs font-bold hover:bg-[#dcf5e9] transition flex-shrink-0">
+                      className="bg-[var(--green-bg)] text-[#0ca678] rounded-md px-3 py-1.5 text-xs font-bold hover:bg-[#dcf5e9] transition flex-shrink-0">
                       완료
                     </button>
                   </div>
@@ -769,13 +778,13 @@ export default function Dashboard({ clients, setClients, meals, setMeals, settin
           <Field label="누구와 (여러 명 선택 가능)">
             <input type="text" value={chipSearch} onChange={(e) => setChipSearch(e.target.value)}
               placeholder="이름·회사 검색 후 클릭해서 붙이기" className="modal-input mb-1.5" />
-            <div className="flex flex-wrap gap-1.5 max-h-[120px] overflow-y-auto bg-[var(--grey50)] rounded-xl p-2">
+            <div className="flex flex-wrap gap-1.5 max-h-[120px] overflow-y-auto bg-[var(--grey50)] rounded p-2">
               {chipCandidates.map((c) => {
                 const sel = mealClientIds.includes(c.id);
                 return (
                   <button key={c.id}
                     onClick={() => setMealClientIds((prev) => sel ? prev.filter((id) => id !== c.id) : [...prev, c.id])}
-                    className={`rounded-full px-3 py-1 text-[12.5px] transition ${sel ? 'bg-[var(--accent)] text-white font-bold' : 'bg-white text-[var(--ink)] shadow-sm hover:bg-[var(--blue50)] hover:text-[var(--accent)]'}`}>
+                    className={`rounded px-3 py-1 text-[12.5px] transition ${sel ? 'bg-black text-white font-bold' : 'bg-white border border-[#d4d4d4] text-[var(--ink)] hover:bg-[#f2f2f2]'}`}>
                     {c.name}{c.company ? ` · ${c.company}` : ''}
                   </button>
                 );
@@ -788,10 +797,10 @@ export default function Dashboard({ clients, setClients, meals, setMeals, settin
               <div className="flex gap-2">
                 {(['lunch', 'dinner', 'golf'] as MealSlot[]).map((s) => (
                   <button key={s} onClick={() => { setMealSlot(s); if(s==='lunch') setMealTime('12:00'); if(s==='dinner') setMealTime('18:30'); if(s==='golf') setMealTime('07:00'); }}
-                    className={`flex-1 rounded-xl py-2 text-[13px] font-bold transition ${mealSlot === s
-                      ? (s === 'lunch' ? 'bg-[var(--lunch-bg)] text-[var(--lunch)] shadow-[inset_0_0_0_1.5px_#f8b26a]' :
-                         s === 'dinner' ? 'bg-[var(--dinner-bg)] text-[#4f46e5] shadow-[inset_0_0_0_1.5px_#a5b4fc]' :
-                         'bg-[var(--golf-bg)] text-[var(--golf)] shadow-[inset_0_0_0_1.5px_#86efac]')
+                    className={`flex-1 rounded-md py-2 text-[13px] font-bold transition ${mealSlot === s
+                      ? (s === 'lunch' ? 'bg-[var(--lunch-bg)] text-[var(--lunch)] ring-1 ring-[var(--lunch)]' :
+                         s === 'dinner' ? 'bg-[var(--dinner-bg)] text-[var(--dinner)] ring-1 ring-[#808080]' :
+                         'bg-[var(--golf-bg)] text-[var(--golf)] ring-1 ring-[var(--golf)]')
                       : 'bg-[var(--gray-bg)] text-[var(--sub)]'}`}>
                     {slotEmoji(s)} {slotLabel(s)}
                   </button>
@@ -805,10 +814,10 @@ export default function Dashboard({ clients, setClients, meals, setMeals, settin
           </div>
           <Field label="메모"><textarea value={mealMemo} onChange={(e) => setMealMemo(e.target.value)} placeholder="논의할 주제, 특이사항" className="modal-input resize-y min-h-[60px]" /></Field>
           <div className="flex gap-2 mt-4 flex-wrap">
-            {editMealId && <button onClick={cancelMeal} className="bg-[var(--red-bg)] text-[var(--red)] rounded-xl px-4 py-2 text-[13px] font-bold hover:bg-[#fbdade] transition">약속 취소</button>}
+            {editMealId && <button onClick={cancelMeal} className="bg-[var(--red-bg)] text-[var(--red)] rounded-md px-4 py-2 text-[13px] font-bold hover:bg-[#fbdade] transition">약속 취소</button>}
             <span className="flex-1" />
-            <button onClick={() => setMealModal(false)} className="bg-[var(--gray-bg)] text-[#4e5968] rounded-xl px-4 py-2 text-[13px] font-bold hover:bg-[var(--blue50)] hover:text-[var(--accent)] transition">닫기</button>
-            <button onClick={saveMeal} className="bg-[var(--accent)] text-white rounded-xl px-4 py-2 text-[13px] font-bold hover:bg-[var(--accent-hover)] transition">저장</button>
+            <button onClick={() => setMealModal(false)} className="bg-[var(--gray-bg)] text-[#4e5968] rounded-md px-4 py-2 text-[13px] font-bold hover:bg-[#e5e5e5] transition">닫기</button>
+            <button onClick={saveMeal} className="bg-black text-white rounded-md px-4 py-2 text-[13px] font-bold hover:bg-[#222] transition">저장</button>
           </div>
         </ModalBg>
       )}
@@ -838,10 +847,10 @@ export default function Dashboard({ clients, setClients, meals, setMeals, settin
           </Field>
           <Field label="메모"><textarea value={cMemo} onChange={(e) => setCMemo(e.target.value)} placeholder="관계, 히스토리, 주의사항" className="modal-input resize-y min-h-[60px]" /></Field>
           <div className="flex gap-2 mt-4 flex-wrap">
-            {editClientId && <button onClick={hideClient} className="bg-[var(--red-bg)] text-[var(--red)] rounded-xl px-4 py-2 text-[13px] font-bold hover:bg-[#fbdade] transition">목록에서 숨기기</button>}
+            {editClientId && <button onClick={hideClient} className="bg-[var(--red-bg)] text-[var(--red)] rounded-md px-4 py-2 text-[13px] font-bold hover:bg-[#fbdade] transition">목록에서 숨기기</button>}
             <span className="flex-1" />
-            <button onClick={() => setClientModal(false)} className="bg-[var(--gray-bg)] text-[#4e5968] rounded-xl px-4 py-2 text-[13px] font-bold hover:bg-[var(--blue50)] hover:text-[var(--accent)] transition">닫기</button>
-            <button onClick={saveClient} className="bg-[var(--accent)] text-white rounded-xl px-4 py-2 text-[13px] font-bold hover:bg-[var(--accent-hover)] transition">저장</button>
+            <button onClick={() => setClientModal(false)} className="bg-[var(--gray-bg)] text-[#4e5968] rounded-md px-4 py-2 text-[13px] font-bold hover:bg-[#e5e5e5] transition">닫기</button>
+            <button onClick={saveClient} className="bg-black text-white rounded-md px-4 py-2 text-[13px] font-bold hover:bg-[#222] transition">저장</button>
           </div>
         </ModalBg>
       )}
@@ -862,10 +871,10 @@ export default function Dashboard({ clients, setClients, meals, setMeals, settin
             <input type="number" value={sCycle} onChange={(e) => setSCycle(e.target.value)} className="modal-input" />
           </Field>
           <div className="flex gap-2 mt-4 flex-wrap">
-            <button onClick={syncCalendar} className="bg-[var(--gray-bg)] text-[#4e5968] rounded-xl px-4 py-2 text-[13px] font-bold hover:bg-[var(--blue50)] hover:text-[var(--accent)] transition">🔌 연결 테스트</button>
+            <button onClick={syncCalendar} className="bg-[var(--gray-bg)] text-[#4e5968] rounded-md px-4 py-2 text-[13px] font-bold hover:bg-[#e5e5e5] transition">🔌 연결 테스트</button>
             <span className="flex-1" />
-            <button onClick={() => setSettingsModal(false)} className="bg-[var(--gray-bg)] text-[#4e5968] rounded-xl px-4 py-2 text-[13px] font-bold hover:bg-[var(--blue50)] hover:text-[var(--accent)] transition">닫기</button>
-            <button onClick={saveSettings} className="bg-[var(--accent)] text-white rounded-xl px-4 py-2 text-[13px] font-bold hover:bg-[var(--accent-hover)] transition">저장</button>
+            <button onClick={() => setSettingsModal(false)} className="bg-[var(--gray-bg)] text-[#4e5968] rounded-md px-4 py-2 text-[13px] font-bold hover:bg-[#e5e5e5] transition">닫기</button>
+            <button onClick={saveSettings} className="bg-black text-white rounded-md px-4 py-2 text-[13px] font-bold hover:bg-[#222] transition">저장</button>
           </div>
         </ModalBg>
       )}
@@ -882,13 +891,13 @@ export default function Dashboard({ clients, setClients, meals, setMeals, settin
             type="file"
             accept=".xlsx,.csv"
             onChange={handleImport}
-            className="block w-full text-sm text-[var(--sub)] file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-sm file:font-bold file:bg-[var(--blue50)] file:text-[var(--accent)] hover:file:bg-[#d8e9ff] cursor-pointer"
+            className="block w-full text-sm text-[var(--sub)] file:mr-4 file:py-2 file:px-4 file:rounded file:border-0 file:text-sm file:font-bold file:bg-[#f2f2f2] file:text-[#222] hover:file:bg-[#e5e5e5] cursor-pointer"
           />
           {importStatus && (
-            <pre className="mt-4 text-[12.5px] bg-[var(--grey50)] rounded-xl p-3 whitespace-pre-wrap text-[var(--ink)]">{importStatus}</pre>
+            <pre className="mt-4 text-[12.5px] bg-[var(--grey50)] rounded p-3 whitespace-pre-wrap text-[var(--ink)]">{importStatus}</pre>
           )}
           <div className="flex gap-2 mt-4 justify-end">
-            <button onClick={() => { setImportModal(false); setImportStatus(''); }} className="bg-[var(--gray-bg)] text-[#4e5968] rounded-xl px-4 py-2 text-[13px] font-bold hover:bg-[var(--blue50)] hover:text-[var(--accent)] transition">닫기</button>
+            <button onClick={() => { setImportModal(false); setImportStatus(''); }} className="bg-[var(--gray-bg)] text-[#4e5968] rounded-md px-4 py-2 text-[13px] font-bold hover:bg-[#e5e5e5] transition">닫기</button>
           </div>
         </ModalBg>
       )}
@@ -900,7 +909,7 @@ export default function Dashboard({ clients, setClients, meals, setMeals, settin
 
 function StatCard({ label, value, warn }: { label: string; value: number; warn?: boolean }) {
   return (
-    <div className="bg-white rounded-2xl px-4 py-4 shadow-[0_2px_8px_rgba(0,0,0,0.08)] flex flex-col-reverse">
+    <div className="bg-white rounded-lg px-4 py-4 border border-[#d4d4d4] flex flex-col-reverse">
       <span className="text-[11.5px] text-[var(--caption)] font-bold tracking-wide">{label}</span>
       <b className={`text-[25px] font-extrabold tracking-tight tabular-nums mt-1 ${warn ? 'text-[var(--red)]' : 'text-[var(--heading)]'}`}>{value}</b>
     </div>
@@ -909,9 +918,9 @@ function StatCard({ label, value, warn }: { label: string; value: number; warn?:
 
 function ModalBg({ children, onClose }: { children: React.ReactNode; onClose: () => void }) {
   return (
-    <div className="fixed inset-0 bg-[rgba(25,31,40,0.5)] flex items-start justify-center p-10 overflow-y-auto z-50"
+    <div className="fixed inset-0 bg-[rgba(25,31,40,0.5)] flex items-start justify-center p-4 sm:p-10 overflow-y-auto z-50"
          onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>
-      <div className="bg-white rounded-[20px] p-6 w-full max-w-[480px] shadow-[0_20px_60px_rgba(20,30,50,0.3)]">
+      <div className="bg-white rounded-lg p-6 w-full max-w-[480px] border border-[#d4d4d4]">
         {children}
       </div>
     </div>

@@ -6,13 +6,13 @@ export const metadata = {
 
 export default function TermsPage() {
   return (
-    <div className="min-h-screen bg-[#f2f4f6]">
-      <nav className="max-w-3xl mx-auto px-5 py-4 flex items-center justify-between">
-        <Link href="/" className="text-lg font-extrabold text-[#191f28]">🍚 여의도 조대리</Link>
+    <div className="min-h-screen bg-white">
+      <nav className="max-w-3xl mx-auto px-5 py-4 flex items-center justify-between border-b border-[#d4d4d4]">
+        <Link href="/" className="text-lg font-extrabold text-[#222]">🍚 여의도 조대리</Link>
       </nav>
 
       <main className="max-w-3xl mx-auto px-5 pb-20 pt-8">
-        <div className="bg-white rounded-2xl p-8 shadow-[0_2px_8px_rgba(0,0,0,0.08)]">
+        <div className="bg-white rounded-lg p-8 border border-[#d4d4d4]">
           <h1 className="text-2xl font-extrabold text-[#191f28] mb-2">이용약관</h1>
           <p className="text-sm text-[#8b95a1] mb-8">시행일: 2026년 7월 18일</p>
 

@@ -2,13 +2,13 @@ import Link from 'next/link';
 
 export default function LandingPage() {
   return (
-    <div className="min-h-screen bg-[#f2f4f6]">
+    <div className="min-h-screen bg-white">
       {/* 네비게이션 */}
       <nav className="max-w-5xl mx-auto px-5 py-4 flex items-center justify-between">
-        <span className="text-lg font-extrabold text-[#191f28]">🍚 여의도 조대리</span>
+        <span className="text-lg font-extrabold text-[#222]">🍚 여의도 조대리</span>
         <Link
           href="/login"
-          className="bg-[#3182f6] text-white rounded-full px-5 py-2 text-sm font-bold hover:bg-[#2272eb] transition"
+          className="bg-black text-white rounded px-5 py-2 text-sm font-bold hover:bg-[#222] transition"
         >
           시작하기
         </Link>
@@ -16,20 +16,20 @@ export default function LandingPage() {
 
       {/* 히어로 */}
       <section className="max-w-5xl mx-auto px-5 pt-16 pb-20 text-center">
-        <h1 className="text-4xl md:text-5xl font-extrabold text-[#191f28] tracking-tight leading-tight">
-          여의도는 밥약으로
+        <h1 className="text-4xl md:text-5xl font-extrabold text-[#222] tracking-tight leading-tight">
+          비즈니스는 결국,
           <br />
-          <span className="text-[#3182f6]">돌아간다</span>
+          <span className="text-[#fc5d11]">밥상에서</span> 이뤄진다
         </h1>
-        <p className="text-lg text-[#6b7684] mt-5 max-w-xl mx-auto leading-relaxed">
-          점심·저녁 밥약과 고객을 한 판에서 관리하세요.
+        <p className="text-lg text-[#808080] mt-5 max-w-xl mx-auto leading-relaxed">
+          여의도의 핵심은 점심과 저녁 그리고 골프.
           <br />
           구글 캘린더 연동, 만남 대시보드, 관리 주기 알림까지.
         </p>
         <div className="flex items-center justify-center gap-3 mt-8">
           <Link
             href="/login"
-            className="bg-[#3182f6] text-white rounded-full px-7 py-3 text-base font-bold hover:bg-[#2272eb] transition shadow-lg shadow-blue-200"
+            className="bg-black text-white rounded px-7 py-3 text-base font-bold hover:bg-[#222] transition"
           >
             무료로 시작하기
           </Link>
@@ -38,7 +38,7 @@ export default function LandingPage() {
 
       {/* 기능 카드 */}
       <section className="max-w-5xl mx-auto px-5 pb-20">
-        <div className="grid md:grid-cols-3 gap-5">
+        <div className="grid md:grid-cols-3 gap-4">
           <FeatureCard
             emoji="📅"
             title="주간 보드"
@@ -73,11 +73,11 @@ export default function LandingPage() {
       </section>
 
       {/* 푸터 */}
-      <footer className="border-t border-[#e5e8eb] py-8 text-center text-sm text-[#8b95a1]">
+      <footer className="border-t border-[#d4d4d4] py-8 text-center text-sm text-[#808080]">
         <p>&copy; 여의도 조대리</p>
         <div className="flex items-center justify-center gap-4 mt-2">
-          <Link href="/privacy" className="hover:text-[#3182f6] transition">개인정보처리방침</Link>
-          <Link href="/terms" className="hover:text-[#3182f6] transition">이용약관</Link>
+          <Link href="/privacy" className="hover:text-[#fc5d11] transition">개인정보처리방침</Link>
+          <Link href="/terms" className="hover:text-[#fc5d11] transition">이용약관</Link>
         </div>
       </footer>
     </div>
@@ -86,10 +86,10 @@ export default function LandingPage() {
 
 function FeatureCard({ emoji, title, desc }: { emoji: string; title: string; desc: string }) {
   return (
-    <div className="bg-white rounded-2xl p-6 shadow-[0_2px_8px_rgba(0,0,0,0.08)]">
+    <div className="bg-white rounded-lg p-6 border border-[#d4d4d4]">
       <div className="text-3xl mb-3">{emoji}</div>
-      <h3 className="text-base font-extrabold text-[#191f28] mb-2">{title}</h3>
-      <p className="text-sm text-[#6b7684] leading-relaxed">{desc}</p>
+      <h3 className="text-base font-extrabold text-[#222] mb-2">{title}</h3>
+      <p className="text-sm text-[#808080] leading-relaxed">{desc}</p>
     </div>
   );
 }
