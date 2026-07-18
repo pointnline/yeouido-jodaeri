@@ -5,7 +5,7 @@ export default function LandingPage() {
     <div className="min-h-screen bg-[#f2f4f6]">
       {/* 네비게이션 */}
       <nav className="max-w-5xl mx-auto px-5 py-4 flex items-center justify-between">
-        <span className="text-lg font-extrabold text-[#191f28]">🍽️ Meal CRM</span>
+        <span className="text-lg font-extrabold text-[#191f28]">🍚 여의도 조대리</span>
         <Link
           href="/login"
           className="bg-[#3182f6] text-white rounded-full px-5 py-2 text-sm font-bold hover:bg-[#2272eb] transition"
@@ -17,14 +17,14 @@ export default function LandingPage() {
       {/* 히어로 */}
       <section className="max-w-5xl mx-auto px-5 pt-16 pb-20 text-center">
         <h1 className="text-4xl md:text-5xl font-extrabold text-[#191f28] tracking-tight leading-tight">
-          점심·저녁 약속,
+          여의도는 밥약으로
           <br />
-          <span className="text-[#3182f6]">고객 관계</span>로 바꾸세요
+          <span className="text-[#3182f6]">돌아간다</span>
         </h1>
         <p className="text-lg text-[#6b7684] mt-5 max-w-xl mx-auto leading-relaxed">
-          구글 캘린더 연동, 만남 대시보드, 관리 주기 알림까지.
+          점심·저녁 밥약과 고객을 한 판에서 관리하세요.
           <br />
-          영업인의 식사 약속을 체계적으로 관리하는 가장 쉬운 방법.
+          구글 캘린더 연동, 만남 대시보드, 관리 주기 알림까지.
         </p>
         <div className="flex items-center justify-center gap-3 mt-8">
           <Link
@@ -74,7 +74,11 @@ export default function LandingPage() {
 
       {/* 푸터 */}
       <footer className="border-t border-[#e5e8eb] py-8 text-center text-sm text-[#8b95a1]">
-        <p>&copy; 2026 Meal CRM. Built with Next.js &amp; Supabase.</p>
+        <p>&copy; 여의도 조대리</p>
+        <div className="flex items-center justify-center gap-4 mt-2">
+          <Link href="/privacy" className="hover:text-[#3182f6] transition">개인정보처리방침</Link>
+          <Link href="/terms" className="hover:text-[#3182f6] transition">이용약관</Link>
+        </div>
       </footer>
     </div>
   );

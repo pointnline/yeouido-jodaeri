@@ -1,8 +1,8 @@
-# 🍽️ Meal CRM — 점심·저녁 고객관리 SaaS
+# 🍚 여의도 조대리 — 밥약·고객 관리
 
 ## 🟢 3줄 요약
 
-1. **영업인의 식사 약속**을 체계적으로 관리하는 웹 서비스입니다.
+1. **영업인의 밥약(점심·저녁 식사 약속)**을 체계적으로 관리하는 웹 서비스입니다.
 2. 구글 캘린더에서 일정을 자동으로 가져오고, 고객별 만남 횟수와 관리 주기를 추적합니다.
 3. 회원가입만 하면 바로 쓸 수 있고, 내 데이터는 나만 볼 수 있습니다.
 
@@ -23,7 +23,7 @@
 
 ## 기술 스택
 
-- **프론트엔드**: Next.js 15 (App Router, TypeScript, Tailwind CSS)
+- **프론트엔드**: Next.js 16 (App Router, TypeScript, Tailwind CSS)
 - **백엔드/DB**: Supabase (PostgreSQL + Row Level Security = 사용자별 데이터 완전 격리)
 - **인증**: Google OAuth + 이메일 매직 링크 (Supabase Auth)
 - **배포**: Vercel 권장

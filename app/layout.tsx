@@ -2,8 +2,8 @@ import type { Metadata } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: '🍽️ Meal CRM — 점심·저녁 고객관리',
-  description: '영업인을 위한 식사 약속 고객관리 SaaS',
+  title: '여의도 조대리 — 밥약·고객 관리',
+  description: '여의도는 밥약으로 돌아간다. 점심·저녁 밥약과 고객을 한 판에서 관리하세요.',
 };
 
 export default function RootLayout({

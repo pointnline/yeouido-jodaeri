@@ -54,10 +54,10 @@ export default function LoginPage() {
       <div className="bg-white rounded-[20px] shadow-lg p-8 w-full max-w-[400px]">
         <div className="text-center mb-8">
           <h1 className="text-2xl font-extrabold text-[#191f28] tracking-tight">
-            🍽️ Meal CRM
+            🍚 여의도 조대리
           </h1>
           <p className="text-sm text-[#6b7684] mt-2">
-            점심·저녁 고객관리를 시작하세요
+            여의도는 밥약으로 돌아간다
           </p>
         </div>
 
